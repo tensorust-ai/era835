@@ -1,0 +1,23 @@
+[package]
+name = "era835"
+version = "0.1.0"
+edition = "2021"
+description = "X12 835 ERA parser with exact balancing checks and a denial/underpayment scorecard; dependency-free, compiles to WASM"
+license = "MIT"
+repository = "https://github.com/tensorust-ai/era835"
+homepage = "https://era835.tensorust.com"
+keywords = ["x12", "edi", "835", "healthcare", "wasm"]
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[[bin]]
+name = "era835-check"
+path = "src/main.rs"
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
